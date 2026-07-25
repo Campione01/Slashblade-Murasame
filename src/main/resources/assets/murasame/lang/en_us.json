@@ -1,16 +1,17 @@
 {
-  "item.murasame.murasamemaru": "§dMeitou§2「Murasamemaru」",
-  "item.murasame.murasamemaru_awakened": "§6Shinto§a「Murasamemaru」",
-  "block.murasame.embedded_stone": "Embedded Stone",
+  "item.murasame.murasamemaru": "\u00a7dMeitou\u00a72 \"Murasamemaru\"",
+  "item.murasame.murasamemaru_awakened": "\u00a76Shinto\u00a7a \"Murasamemaru\"",
+
+  "block.murasame.embedded_stone": "Embedded Blade Stone",
   "block.murasame.empty_stone": "Empty Embedded Stone",
 
-  "message.murasame.need_level": "You need at least level 50 to take this blade",
-  "message.murasame.need_more_undead_kills": "You need at least 500 kills",
-  "message.murasame.need_more_buffs": "You need at least 5 kinds of positive effects",
-  "message.murasame.evolved": "§6§k111§aMurasamemaru has awakened§6§k111",
+  "message.murasame.need_level": "Murasamemaru refuses you. You need more experience.",
+  "message.murasame.need_more_undead_kills": "Murasamemaru refuses you. Prove your power against the undead.",
+  "message.murasame.need_more_buffs": "Murasamemaru refuses you. Gather more blessings first.",
+  "message.murasame.evolved": "\u00a76\u00a7k111\u00a7aMurasamemaru has awakened\u00a76\u00a7k111",
 
-  "advancements.murasame.get_murasame.title": "§6The Legendary Blade",
-  "advancements.murasame.get_murasame.description": "Obtain the Murasamemaru from the sacred shrine",
+  "advancements.murasame.get_murasame.title": "\u00a76The Legendary Blade",
+  "advancements.murasame.get_murasame.description": "Pull Murasamemaru from the sacred stone",
 
   "entity.murasame.soul": "Murasame",
 
@@ -18,9 +19,23 @@
 
   "se.murasame.murasame_blessing": "Murasame's Blessing",
 
-  "slash_art.murasame.spatial_slash": "§a§k11§dSpatial Slash§a§k11",
+  "slash_art.murasame.spatial_slash": "\u00a7a\u00a7k11\u00a7dSpatial Slash\u00a7a\u00a7k11",
 
   "key.murasame.toggle_soul": "Toggle Blade Soul Entity",
+  "category.murasame": "Murasame",
 
-  "category.murasame": "Murasame"
+  "subtitles.murasame.yell": "Murasame yells",
+  "subtitles.murasame.touch": "Murasame reacts",
+  "subtitles.murasame.no": "Murasame refuses",
+  "subtitles.murasame.night": "Murasame whispers at night",
+  "subtitles.murasame.morning": "Murasame greets the morning",
+  "subtitles.murasame.morning2": "Murasame greets the morning",
+  "subtitles.murasame.lowhp": "Murasame worries",
+  "subtitles.murasame.greeting": "Murasame greets you",
+  "subtitles.murasame.frightened": "Murasame is frightened",
+  "subtitles.murasame.drop": "Murasame is dropped",
+  "subtitles.murasame.comfort": "Murasame comforts you",
+  "subtitles.murasame.after_boss": "Murasame celebrates victory",
+  "subtitles.murasame.afk": "Murasame waits",
+  "subtitles.murasame.switch": "Murasame switches stance"
 }

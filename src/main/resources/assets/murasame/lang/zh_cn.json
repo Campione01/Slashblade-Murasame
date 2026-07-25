@@ -1,27 +1,41 @@
 {
-  "item.murasame.murasamemaru": "§d名刀§2「丛雨丸」",
-  "item.murasame.murasamemaru_awakened": "§6神刀§a「丛雨丸」",
+  "item.murasame.murasamemaru": "\u00a7d\u540d\u5200\u00a72\u300c\u4e1b\u96e8\u4e38\u300d",
+  "item.murasame.murasamemaru_awakened": "\u00a76\u795e\u5200\u00a7a\u300c\u4e1b\u96e8\u4e38\u300d",
 
-  "block.murasame.embedded_stone": "嵌刀石",
-  "block.murasame.empty_stone": "空嵌刀石",
+  "block.murasame.embedded_stone": "\u5d4c\u5200\u77f3",
+  "block.murasame.empty_stone": "\u7a7a\u5d4c\u5200\u77f3",
 
-  "message.murasame.need_level": "丛雨丸拒绝了你，你需要更多经验",
-  "message.murasame.need_more_undead_kills": "丛雨丸拒绝了你，你需要证明你除秽的能力",
-  "message.murasame.need_more_buffs": "丛雨丸拒绝了你，你需要更多力量",
-  "message.murasame.evolved": "§6§k111§a丛雨丸觉醒了刀魂§6§k111",
+  "message.murasame.need_level": "\u4e1b\u96e8\u4e38\u62d2\u7edd\u4e86\u4f60\uff0c\u4f60\u8fd8\u9700\u8981\u66f4\u591a\u7ecf\u9a8c\u3002",
+  "message.murasame.need_more_undead_kills": "\u4e1b\u96e8\u4e38\u62d2\u7edd\u4e86\u4f60\uff0c\u8bf7\u5148\u8bc1\u660e\u4f60\u65a9\u9664\u4ea1\u7075\u7684\u80fd\u529b\u3002",
+  "message.murasame.need_more_buffs": "\u4e1b\u96e8\u4e38\u62d2\u7edd\u4e86\u4f60\uff0c\u8bf7\u5148\u83b7\u5f97\u66f4\u591a\u795d\u798f\u3002",
+  "message.murasame.evolved": "\u00a76\u00a7k111\u00a7a\u4e1b\u96e8\u4e38\u89c9\u9192\u4e86\u5200\u9b42\u00a76\u00a7k111",
 
-  "advancements.murasame.get_murasame.title": "§6传说之刃",
-  "advancements.murasame.get_murasame.description": "从石头中拔出丛雨丸",
+  "advancements.murasame.get_murasame.title": "\u00a76\u4f20\u8bf4\u4e4b\u5203",
+  "advancements.murasame.get_murasame.description": "\u4ece\u795e\u5723\u77f3\u4e2d\u62d4\u51fa\u4e1b\u96e8\u4e38",
 
-  "entity.murasame.soul": "丛雨",
+  "entity.murasame.soul": "\u4e1b\u96e8",
 
-  "itemGroup.murasame_tab": "丛雨",
+  "itemGroup.murasame_tab": "\u4e1b\u96e8",
 
-  "se.murasame.murasame_blessing": "§a丛雨祝福",
+  "se.murasame.murasame_blessing": "\u00a7a\u4e1b\u96e8\u795d\u798f",
 
-  "slash_art.murasame.spatial_slash": "§a§k11§d空间斩§a§k11",
+  "slash_art.murasame.spatial_slash": "\u00a7a\u00a7k11\u00a7d\u7a7a\u95f4\u65a9\u00a7a\u00a7k11",
 
-  "key.murasame.toggle_soul": "隐藏/显示刀魂实体",
+  "key.murasame.toggle_soul": "\u9690\u85cf/\u663e\u793a\u5200\u9b42\u5b9e\u4f53",
+  "category.murasame": "\u4e1b\u96e8",
 
-  "category.murasame": "丛雨"
+  "subtitles.murasame.yell": "\u4e1b\u96e8\u547c\u558a",
+  "subtitles.murasame.touch": "\u4e1b\u96e8\u56de\u5e94",
+  "subtitles.murasame.no": "\u4e1b\u96e8\u62d2\u7edd",
+  "subtitles.murasame.night": "\u4e1b\u96e8\u5728\u591c\u91cc\u4f4e\u8bed",
+  "subtitles.murasame.morning": "\u4e1b\u96e8\u8fce\u6765\u6e05\u6668",
+  "subtitles.murasame.morning2": "\u4e1b\u96e8\u8fce\u6765\u6e05\u6668",
+  "subtitles.murasame.lowhp": "\u4e1b\u96e8\u62c5\u5fc3\u4f60",
+  "subtitles.murasame.greeting": "\u4e1b\u96e8\u95ee\u5019\u4f60",
+  "subtitles.murasame.frightened": "\u4e1b\u96e8\u53d7\u60ca",
+  "subtitles.murasame.drop": "\u4e1b\u96e8\u843d\u4e0b",
+  "subtitles.murasame.comfort": "\u4e1b\u96e8\u5b89\u6170\u4f60",
+  "subtitles.murasame.after_boss": "\u4e1b\u96e8\u5e86\u795d\u80dc\u5229",
+  "subtitles.murasame.afk": "\u4e1b\u96e8\u7b49\u5f85\u7740",
+  "subtitles.murasame.switch": "\u4e1b\u96e8\u5207\u6362\u59ff\u6001"
 }

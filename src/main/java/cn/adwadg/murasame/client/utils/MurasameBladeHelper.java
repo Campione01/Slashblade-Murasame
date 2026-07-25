@@ -1,48 +1,54 @@
 package cn.adwadg.murasame.client.utils;
 
-import mods.flammpfeil.slashblade.init.SBItems;
-import mods.flammpfeil.slashblade.item.ItemSlashBlade;
+import mods.flammpfeil.slashblade.capability.slashblade.BladeStateAccess;
+import mods.flammpfeil.slashblade.registry.SlashBladeItems;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 
 public class MurasameBladeHelper {
-    public static final ResourceLocation MODEL = new ResourceLocation("murasame", "models/murasame/murasamemaru.obj");
-    public static final ResourceLocation TEXTURE = new ResourceLocation("murasame", "models/murasame/murasamemaru.png");
-    public static final ResourceLocation SLASH_ART = new ResourceLocation("slashblade", "wave_edge");
+    public static final ResourceLocation MODEL = ResourceLocation.fromNamespaceAndPath("murasame", "models/murasame/murasamemaru.obj");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("murasame", "models/murasame/murasamemaru.png");
+    public static final ResourceLocation SLASH_ART = ResourceLocation.fromNamespaceAndPath("slashblade", "wave_edge");
 
     public static ItemStack createMurasameBlade() {
-        ItemStack blade = new ItemStack(SBItems.slashblade);
+        ItemStack blade = new ItemStack(SlashBladeItems.SLASHBLADE.get());
 
-        blade.getCapability(ItemSlashBlade.BLADESTATE).ifPresent(s -> {
-            // 设置模型和纹理
+        BladeStateAccess.of(blade).ifPresent(s -> {
+            // 璁剧疆妯″瀷鍜岀汗鐞?
             s.setModel(MODEL);
             s.setTexture(TEXTURE);
 
-            // 设置基础属性
-            s.setBaseAttackModifier(18.0f); // 攻击力
-            s.setMaxDamage(150); // 耐久度
-            s.setColorCode(65350); // 召唤剑颜色
+            // 璁剧疆鍩虹灞炴€?
+            s.setBaseAttackModifier(18.0f); // 鏀诲嚮鍔?
+            s.setMaxDamage(150); // 鑰愪箙搴?
+            s.setColorCode(65350); // 鍙敜鍓戦鑹?
 
 
-            // 设置特殊属性
+            // 璁剧疆鐗规畩灞炴€?
             s.setTranslationKey("item.murasame.murasamemaru");
             s.setBroken(false);
             s.setSealed(false);
             s.setDefaultBewitched(true);
 
-            // 设置斩技
+            // 璁剧疆鏂╂妧
             s.setSlashArtsKey(SLASH_ART);
         });
 
-        // 添加附魔
-        blade.enchant(Enchantments.SHARPNESS, 5);
-        blade.enchant(Enchantments.FIRE_ASPECT, 2);
-
-        // 设置自定义名称
-        blade.setHoverName(Component.translatable("item.murasame.murasamemaru"));
+        // 娣诲姞闄勯瓟
+        // 璁剧疆鑷畾涔夊悕绉?
+        blade.set(DataComponents.CUSTOM_NAME, Component.translatable("item.murasame.murasamemaru"));
 
         return blade;
+    }
+
+    public static void applyBaseEnchantments(ItemStack blade, RegistryAccess registryAccess) {
+        var enchantments = registryAccess.lookupOrThrow(Registries.ENCHANTMENT);
+        blade.enchant(enchantments.getOrThrow(Enchantments.SHARPNESS), 5);
+        blade.enchant(enchantments.getOrThrow(Enchantments.FIRE_ASPECT), 2);
     }
 }

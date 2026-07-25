@@ -1,20 +1,21 @@
 package cn.adwadg.murasame.client.utils;
+
+import cn.adwadg.murasame.Murasame;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-@Mod.EventBusSubscriber(modid = "yourmodid", bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = Murasame.MOD_ID)
 public class CombatTracker {
-
     private static final Map<UUID, Integer> playerCombatTimers = new HashMap<>();
-    private static final int COMBAT_DURATION = 20 * 10; // 10秒战斗状态
+    private static final int COMBAT_DURATION = 20 * 10;
 
     @SubscribeEvent
     public static void onPlayerAttack(AttackEntityEvent event) {
@@ -23,26 +24,22 @@ public class CombatTracker {
     }
 
     @SubscribeEvent
-    public static void onPlayerHurt(LivingHurtEvent event) {
-        if (event.getEntity() instanceof Player) {
-            Player player = (Player) event.getEntity();
+    public static void onPlayerHurt(LivingDamageEvent.Post event) {
+        if (event.getEntity() instanceof Player player) {
             playerCombatTimers.put(player.getUUID(), COMBAT_DURATION);
         }
     }
 
     @SubscribeEvent
-    public static void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase == TickEvent.Phase.END) {
-            // 每tick减少计时器
-            playerCombatTimers.entrySet().removeIf(entry -> {
-                int newTime = entry.getValue() - 1;
-                if (newTime <= 0) {
-                    return true; // 移除计时器为0的玩家
-                }
-                entry.setValue(newTime);
-                return false;
-            });
-        }
+    public static void onServerTick(ServerTickEvent.Post event) {
+        playerCombatTimers.entrySet().removeIf(entry -> {
+            int newTime = entry.getValue() - 1;
+            if (newTime <= 0) {
+                return true;
+            }
+            entry.setValue(newTime);
+            return false;
+        });
     }
 
     public static boolean isInCombat(Player player) {

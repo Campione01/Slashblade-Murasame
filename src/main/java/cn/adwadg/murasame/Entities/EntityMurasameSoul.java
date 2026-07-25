@@ -14,6 +14,7 @@ import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -24,7 +25,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
 
 import javax.annotation.Nullable;
 import java.util.Optional;
@@ -39,7 +39,7 @@ public class EntityMurasameSoul extends PathfinderMob {
     private double lastY = 0;
 
 
-    // 同步数据定义
+    // 閸氬本顒為弫鐗堝祦鐎规矮绠?
     private static final EntityDataAccessor<Optional<UUID>> OWNER_UUID = SynchedEntityData.defineId(
             EntityMurasameSoul.class,
             EntityDataSerializers.OPTIONAL_UUID
@@ -70,21 +70,21 @@ public class EntityMurasameSoul extends PathfinderMob {
         this.setNoAi(true);
         this.setSilent(true);
         this.setInvisible(false);
-        this.noPhysics = true; // 添加物理禁用
+        this.noPhysics = true; // 濞ｈ濮為悧鈺冩倞缁備胶鏁?
         this.setNoGravity(true);
     }
 
     @Override
     protected Component getTypeName() {
-        return Component.translatable("entity.murasame.soul"); // 自定义名称
+        return Component.translatable("entity.murasame.soul"); // 閼奉亜鐣炬稊澶婃倳缁?
     }
 
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(OWNER_UUID, Optional.empty());
-        this.entityData.define(VISIBLE, true);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(OWNER_UUID, Optional.empty());
+        builder.define(VISIBLE, true);
     }
 
     @Override
@@ -115,36 +115,36 @@ public class EntityMurasameSoul extends PathfinderMob {
         this.setInvisible(!visibility);
         this.entityData.set(VISIBLE, visibility);
     }
-    
+
     public boolean isVisible() {
         return this.entityData.get(VISIBLE);
     }
 
-    // 添加持久化保护
+    // 濞ｈ濮為幐浣风畽閸栨牔绻氶幎?
     @Override
     public boolean isPersistenceRequired() {
-        return true; // 防止被自然清除
+        return true; // 闂冨弶顒涚悮顐ュ殰閻掕埖绔婚梽?
     }
 
-    // 修改tick方法
+    // 娣囶喗鏁紅ick閺傝纭?
     @Override
     public void tick() {
         super.tick();
 
         aliveTicks++;
 
-        // 只在服务端处理
+        // 閸欘亜婀張宥呭缁旑垰顦╅悶?
         if (!this.level().isClientSide) {
-            // Owner检查增强版
+            // Owner濡偓閺屻儱顤冨铏瑰
 
             if (this.cachedOwner == null) {
                 this.entityData.get(OWNER_UUID).ifPresent(uuid -> {
                     Entity entity = ((ServerLevel)this.level()).getEntity(uuid);
                     if (entity instanceof Player player) {
                         this.cachedOwner = player;
-                        Murasame.LOGGER.debug("强制绑定Owner: {}", player);
+                        Murasame.LOGGER.debug("瀵搫鍩楃紒鎴濈暰Owner: {}", player);
                     } else {
-                        Murasame.LOGGER.warn("Owner实体不存在，准备移除");
+                        Murasame.LOGGER.warn("Owner entity not found, discarding Murasame soul");
                         this.discard();
                     }
                 });
@@ -155,7 +155,7 @@ public class EntityMurasameSoul extends PathfinderMob {
                     return;
                 }
 
-                // 严格距离检查（加入0.5格容差）
+                // 娑撱儲鐗哥捄婵堫瀲濡偓閺屻儻绱欓崝鐘插弳0.5閺嶇厧顔愬顕嗙礆
                 if (this.distanceToSqr(this.cachedOwner) > 64.25) {
                     this.discard();
                     return;
@@ -163,9 +163,9 @@ public class EntityMurasameSoul extends PathfinderMob {
             }
 
 
-            // 存活检查
+            // 鐎涙ɑ妞垮Λ鈧弻?
             if (this.cachedOwner != null) {
-                // 如果Owner死亡或距离过远(>64格)
+                // 婵″倹鐏塐wner濮濊楠搁幋鏍獩缁傛槒绻冩潻?>64閺?
                 if (!this.cachedOwner.isAlive() ||
                         this.distanceToSqr(this.cachedOwner) > 4096) {
                     this.discard();
@@ -188,56 +188,56 @@ public class EntityMurasameSoul extends PathfinderMob {
         }
     }
 
-    // 修改updatePosition方法
+    // 娣囶喗鏁紆pdatePosition閺傝纭?
     private void updatePosition() {
 
         float distance = 3.5f;
         float horizontalOffset = -2.3f;
 
-        // 计算位置
+        // 鐠侊紕鐣绘担宥囩枂
         Vec3 position = null;
         if (cachedOwner != null) {
             position = calculateLeftFrontPosition(cachedOwner, distance, horizontalOffset);
         }
 
-        // 更新实体位置
+        // 閺囧瓨鏌婄€圭偘缍嬫担宥囩枂
         this.setPos(position.x, position.y, position.z);
 
-        // 可选：让实体面朝玩家
+        // 閸欘垶鈧绱扮拋鈺佺杽娴ｆ捇娼伴張婵堝负鐎?
         if (cachedOwner != null) {
             this.lookAt(EntityAnchorArgument.Anchor.EYES, cachedOwner.getEyePosition());
         }
-        // 强制位置同步
+        // 瀵搫鍩楁担宥囩枂閸氬本顒?
         this.hasImpulse = true;
     }
 
     public Vec3 calculateLeftFrontPosition(Player player, float distance, float horizontalOffset) {
-        // 获取玩家视角向量
+        // 閼惧嘲褰囬悳鈺侇啀鐟欏棜顫楅崥鎴﹀櫤
         Vec3 lookVec = player.getLookAngle();
 
-        // 计算左方向向量（视角向量绕Y轴旋转-90度）
+        // 鐠侊紕鐣诲锔芥煙閸氭垵鎮滈柌蹇ョ礄鐟欏棜顫楅崥鎴﹀櫤缂佹槡鏉炲瓨妫嗘潪?90鎼达讣绱?
         Vec3 leftVec = new Vec3(-lookVec.z, 0, lookVec.x).normalize();
 
-        // 计算目标位置
-        Vec3 frontOffset = lookVec.scale(distance); // 前方偏移
-        Vec3 leftOffset = leftVec.scale(horizontalOffset); // 左侧偏移
+        // 鐠侊紕鐣婚惄顔界垼娴ｅ秶鐤?
+        Vec3 frontOffset = lookVec.scale(distance); // 閸撳秵鏌熼崑蹇曅?
+        Vec3 leftOffset = leftVec.scale(horizontalOffset); // 瀹革缚鏅堕崑蹇曅?
 
-        // 组合位置
+        // 缂佸嫬鎮庢担宥囩枂
         return player.getEyePosition()
                 .add(frontOffset)
                 .add(leftOffset)
-                .subtract(0, this.getBbHeight() / 2, 0); // 调整高度使实体站在地面上
+                .subtract(0, this.getBbHeight() / 2, 0); // 鐠嬪啯鏆ｆ妯哄娴ｅ灝鐤勬担鎾剁彲閸︺劌婀撮棃顫瑐
     }
 
 
 
-    // 添加安全校验
+    // 濞ｈ濮炵€瑰鍙忛弽锟犵崣
     @Override
     public void setYRot(float yRot) {
         if (Float.isFinite(yRot)) {
             super.setYRot(yRot);
         } else {
-            Murasame.LOGGER.error("尝试设置无效yRot: {}", yRot);
+            Murasame.LOGGER.error("鐏忔繆鐦拋鍓х枂閺冪姵鏅Rot: {}", yRot);
         }
     }
 
@@ -246,13 +246,13 @@ public class EntityMurasameSoul extends PathfinderMob {
         if (Float.isFinite(xRot)) {
             super.setXRot(xRot);
         } else {
-            Murasame.LOGGER.error("尝试设置无效xRot: {}", xRot);
+            Murasame.LOGGER.error("鐏忔繆鐦拋鍓х枂閺冪姵鏅Rot: {}", xRot);
         }
     }
 
     @Override
     public void remove(RemovalReason reason) {
-        Murasame.LOGGER.warn("实体被移除 | 原因: {} | Tick: {} | 位置: {},{},{}",
+        Murasame.LOGGER.warn("鐎圭偘缍嬬悮顐ば╅梽?| 閸樼喎娲? {} | Tick: {} | 娴ｅ秶鐤? {},{},{}",
                 reason, aliveTicks, getX(), getY(), getZ());
         super.remove(reason);
     }
@@ -271,44 +271,44 @@ public class EntityMurasameSoul extends PathfinderMob {
 
     @Override
     public boolean is(Entity entity) {
-        // 确保不会被误认为其他实体
+        // 绾喕绻氭稉宥勭窗鐞氼偉顕ょ拋銈勮礋閸忔湹绮€圭偘缍?
         return this == entity;
     }
 
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         if (OWNER_UUID.equals(key)) {
-            this.cachedOwner = null; // 强制重新获取owner
+            this.cachedOwner = null; // 瀵搫鍩楅柌宥嗘煀閼惧嘲褰噊wner
         }
         if (VISIBLE.equals(key)) {
-            // 当可见性数据更新时，同步到实体状态
+            // 瑜版挸褰茬憴浣光偓褎鏆熼幑顔芥纯閺傜増妞傞敍灞芥倱濮濄儱鍩岀€圭偘缍嬮悩鑸碘偓?
             this.setInvisible(!this.entityData.get(VISIBLE));
         }
         super.onSyncedDataUpdated(key);
     }
 
     @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        // 确保使用Forge的网络系统
-        return NetworkHooks.getEntitySpawningPacket(this);
+    public Packet<ClientGamePacketListener> getAddEntityPacket(ServerEntity serverEntity) {
+        // 绾喕绻氭担璺ㄦ暏Forge閻ㄥ嫮缍夌紒婊呴兇缂?
+        return super.getAddEntityPacket(serverEntity);
     }
     @Override
     public void recreateFromPacket(ClientboundAddEntityPacket packet) {
         super.recreateFromPacket(packet);
-        // 强制同步关键数据
+        // 瀵搫鍩楅崥灞绢劄閸忔娊鏁弫鐗堝祦
         this.setInvisible(!this.entityData.get(VISIBLE));
     }
 
     @Override
     public boolean isPickable() {
-        return false; // 不可被选中
+        return false; // 娑撳秴褰茬悮顐︹偓澶夎厬
     }
     @Override
     public boolean isAttackable() {
-        return false; // 不可被攻击
+        return false; // 娑撳秴褰茬悮顐ｆ暰閸?
     }
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        return false; // 完全免疫伤害
+        return false; // 鐎瑰苯鍙忛崗宥囨焻娴笺倕顔?
     }
 }

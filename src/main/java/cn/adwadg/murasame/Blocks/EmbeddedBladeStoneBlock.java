@@ -3,6 +3,7 @@ package cn.adwadg.murasame.Blocks;
 import cn.adwadg.murasame.Murasame;
 import cn.adwadg.murasame.Registry.ModBlocks;
 import cn.adwadg.murasame.TileEntity.BlockEntity.EmbeddedBladeStoneEntity;
+import cn.adwadg.murasame.client.utils.MurasameBladeHelper;
 import cn.adwadg.murasame.config.ModConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -10,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -64,36 +66,37 @@ public class EmbeddedBladeStoneBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected ItemInteractionResult useItemOn(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!level.isClientSide() && hand == InteractionHand.MAIN_HAND) {
             BlockEntity be = level.getBlockEntity(pos);
             if (!(be instanceof EmbeddedBladeStoneEntity entity)) {
-                return InteractionResult.FAIL;
+                return ItemInteractionResult.FAIL;
             }
 
             // 检查等级要求
             if (player.experienceLevel < ModConfig.GAINLEVELNEEDED.get()) {
                 player.displayClientMessage(Component.translatable("message.murasame.need_level"), true);
                 level.playSound(null, pos, SoundEvents.VILLAGER_NO, SoundSource.BLOCKS, 0.8f, 1.0f);
-                return InteractionResult.FAIL;
+                return ItemInteractionResult.FAIL;
             }
 
             // 检查击杀亡灵生物数量
             if (!hasKilledEnoughUndead(player)) {
                 player.displayClientMessage(Component.translatable("message.murasame.need_more_undead_kills"), true);
                 level.playSound(null, pos, SoundEvents.VILLAGER_NO, SoundSource.BLOCKS, 0.8f, 1.0f);
-                return InteractionResult.FAIL;
+                return ItemInteractionResult.FAIL;
             }
 
             // 检查正面buff数量
             if (!hasEnoughPositiveBuffs(player)) {
                 player.displayClientMessage(Component.translatable("message.murasame.need_more_buffs"), true);
                 level.playSound(null, pos, SoundEvents.VILLAGER_NO, SoundSource.BLOCKS, 0.8f, 1.0f);
-                return InteractionResult.FAIL;
+                return ItemInteractionResult.FAIL;
             }
 
             // 所有条件满足，给予拔刀剑
             ItemStack blade = entity.getBladeStack();
+            MurasameBladeHelper.applyBaseEnchantments(blade, player.registryAccess());
             level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.8f, 1.2f);
             level.playSound(null, pos, SoundEvents.WITHER_SPAWN, SoundSource.BLOCKS, 0.8f, 1.0f);
 
@@ -116,9 +119,9 @@ public class EmbeddedBladeStoneBlock extends Block implements EntityBlock {
                 player.experienceLevel -= ModConfig.GAINLEVELNEEDED.get();
             }
             level.setBlock(pos, ModBlocks.EMPTY_STONE.get().defaultBlockState(), 3);
-            return InteractionResult.SUCCESS;
+            return ItemInteractionResult.CONSUME;
         }
-        return InteractionResult.PASS;
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     // 检查是否击杀足够多的亡灵生物
@@ -137,7 +140,7 @@ public class EmbeddedBladeStoneBlock extends Block implements EntityBlock {
     private boolean hasEnoughPositiveBuffs(Player player) {
         List<MobEffectInstance> positiveEffects = player.getActiveEffects()
                 .stream()
-                .filter(effect -> effect.getEffect().getCategory() == MobEffectCategory.BENEFICIAL)
+                .filter(effect -> effect.getEffect().value().getCategory() == MobEffectCategory.BENEFICIAL)
                 .collect(Collectors.toList());
         return positiveEffects.size() >= ModConfig.GAINEFFECTSNEEDED.get();
     }
