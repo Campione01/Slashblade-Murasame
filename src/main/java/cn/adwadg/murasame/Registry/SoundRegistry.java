@@ -1,4 +1,3 @@
-// SoundRegistry.java
 package cn.adwadg.murasame.Registry;
 
 import cn.adwadg.murasame.Murasame;
@@ -9,15 +8,10 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.stream.Collectors;
-
-public class SoundRegistry {
+public final class SoundRegistry {
     public static final DeferredRegister<SoundEvent> SOUNDS =
             DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, Murasame.MOD_ID);
 
-
-
-    // 瀹氫箟鎵€鏈夐煶鏁?
     public static final DeferredHolder<SoundEvent, SoundEvent> MURASAME_YELL = register("murasame_yell");
     public static final DeferredHolder<SoundEvent, SoundEvent> MURASAME_TOUCH = register("murasame_touch");
     public static final DeferredHolder<SoundEvent, SoundEvent> MURASAME_NO = register("murasame_no");
@@ -43,20 +37,14 @@ public class SoundRegistry {
     public static final DeferredHolder<SoundEvent, SoundEvent> MURASAME_SWITCH9 = register("murasame_switch9");
 
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
-        // 浣跨敤瀹樻柟鎺ㄨ崘鐨刢reateVariableRangeEvent鏂规硶
-        return SOUNDS.register(name, () ->
-                SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(Murasame.MOD_ID, name)));
-    }
-    // 璋冭瘯鏂规硶
-    public static void logRegistration() {
-        Murasame.LOGGER.info("宸叉敞鍐岄煶鏁? {}",
-                String.join(", ",
-                        SOUNDS.getEntries().stream()
-                                .map(ro -> ro.getId().toString())
-                                .toArray(String[]::new)));
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Murasame.MOD_ID, name);
+        return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(id));
     }
 
     public static void register(IEventBus eventBus) {
         SOUNDS.register(eventBus);
+    }
+
+    private SoundRegistry() {
     }
 }

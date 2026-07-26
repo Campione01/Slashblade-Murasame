@@ -5,9 +5,9 @@
   "block.murasame.embedded_stone": "\u5d4c\u5200\u77f3",
   "block.murasame.empty_stone": "\u7a7a\u5d4c\u5200\u77f3",
 
-  "message.murasame.need_level": "\u4e1b\u96e8\u4e38\u62d2\u7edd\u4e86\u4f60\uff0c\u4f60\u8fd8\u9700\u8981\u66f4\u591a\u7ecf\u9a8c\u3002",
-  "message.murasame.need_more_undead_kills": "\u4e1b\u96e8\u4e38\u62d2\u7edd\u4e86\u4f60\uff0c\u8bf7\u5148\u8bc1\u660e\u4f60\u65a9\u9664\u4ea1\u7075\u7684\u80fd\u529b\u3002",
-  "message.murasame.need_more_buffs": "\u4e1b\u96e8\u4e38\u62d2\u7edd\u4e86\u4f60\uff0c\u8bf7\u5148\u83b7\u5f97\u66f4\u591a\u795d\u798f\u3002",
+  "message.murasame.need_level": "\u4e1b\u96e8\u4e38\u62d2\u7edd\u4e86\u4f60\uff0c\u8bf7\u5148\u8fbe\u5230 %s \u7ea7\u7ecf\u9a8c\u3002",
+  "message.murasame.need_more_undead_kills": "\u4e1b\u96e8\u4e38\u62d2\u7edd\u4e86\u4f60\uff0c\u8bf7\u5148\u65a9\u9664 %s \u53ea\u4ea1\u7075\u3002",
+  "message.murasame.need_more_buffs": "\u4e1b\u96e8\u4e38\u62d2\u7edd\u4e86\u4f60\uff0c\u8bf7\u5148\u83b7\u5f97 %s \u79cd\u795d\u798f\u3002",
   "message.murasame.evolved": "\u00a76\u00a7k111\u00a7a\u4e1b\u96e8\u4e38\u89c9\u9192\u4e86\u5200\u9b42\u00a76\u00a7k111",
 
   "advancements.murasame.get_murasame.title": "\u00a76\u4f20\u8bf4\u4e4b\u5203",
@@ -18,6 +18,7 @@
   "itemGroup.murasame_tab": "\u4e1b\u96e8",
 
   "se.murasame.murasame_blessing": "\u00a7a\u4e1b\u96e8\u795d\u798f",
+  "se.murasame.murasame_soul": "\u00a7a\u4e1b\u96e8\u5200\u9b42",
 
   "slash_art.murasame.spatial_slash": "\u00a7a\u00a7k11\u00a7d\u7a7a\u95f4\u65a9\u00a7a\u00a7k11",
 

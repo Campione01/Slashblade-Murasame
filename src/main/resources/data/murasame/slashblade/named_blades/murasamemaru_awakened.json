@@ -24,7 +24,8 @@
     "max_damage": 300.0,
     "slash_art": "murasame:spatial_slash",
     "special_effects": [
-      "murasame:murasame_blessing"
+      "murasame:murasame_blessing",
+      "murasame:murasame_soul"
     ],
     "sword_type": [
       "bewitched"

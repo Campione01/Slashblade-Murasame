@@ -1,16 +1,12 @@
-package cn.adwadg.murasame.Registry;
+package cn.adwadg.murasame.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 
-public class KeyBindings {
-    @OnlyIn(Dist.CLIENT)
+public final class KeyBindings {
     public static KeyMapping TOGGLE_KEY;
 
-    @OnlyIn(Dist.CLIENT)
     public static void init() {
         TOGGLE_KEY = new KeyMapping(
                 "key.murasame.toggle_soul",
@@ -19,5 +15,8 @@ public class KeyBindings {
                 InputConstants.KEY_R,
                 "category.murasame"
         );
+    }
+
+    private KeyBindings() {
     }
 }

@@ -51,7 +51,10 @@ neoForge {
     }
 }
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    exclude '.cache/**'
+}
 
 repositories {
     mavenLocal {
@@ -69,10 +72,6 @@ repositories {
         }
     }
     maven {
-        name = "KosmX's maven"
-        url = 'https://maven.kosmx.dev/'
-    }
-    maven {
         name = 'ModMaven'
         url = 'https://modmaven.dev'
     }
@@ -87,7 +86,6 @@ repositories {
 dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
     implementation "curse.maven:slashblade-resharped-1022428:8083106"
-    implementation "dev.kosmx.player-anim:player-animation-lib-forge:${player_anim}"
 }
 
 tasks.named('processResources', ProcessResources).configure {

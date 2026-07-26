@@ -1,9 +1,8 @@
 package cn.adwadg.murasame.network;
 
 import cn.adwadg.murasame.Murasame;
+import cn.adwadg.murasame.Registry.ModAttachments;
 import cn.adwadg.murasame.events.PlayerSoulHandler;
-import cn.adwadg.murasame.playerdata.PlayerSoulData;
-import cn.adwadg.murasame.playerdata.PlayerSoulDataManager;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -33,8 +32,8 @@ public record ToggleKeyPacket() implements CustomPacketPayload {
             return;
         }
 
-        PlayerSoulData playerData = PlayerSoulDataManager.getOrCreatePlayerData(player);
-        playerData.setShowMurasameSoul(!playerData.shouldShowMurasameSoul());
+        boolean visible = player.getData(ModAttachments.SHOW_MURASAME_SOUL);
+        player.setData(ModAttachments.SHOW_MURASAME_SOUL, !visible);
         PlayerSoulHandler.updateSoulState(player);
     }
 }

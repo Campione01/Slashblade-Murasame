@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "murasame:block/embedded_stone"
+      "model": "murasame:block/empty_stone"
     }
   }
 }

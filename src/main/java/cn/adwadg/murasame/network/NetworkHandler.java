@@ -12,6 +12,5 @@ public class NetworkHandler {
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(PROTOCOL_VERSION);
         registrar.playToServer(ToggleKeyPacket.TYPE, ToggleKeyPacket.STREAM_CODEC, ToggleKeyPacket::handle);
-        registrar.playToClient(SoulVisibilityPacket.TYPE, SoulVisibilityPacket.STREAM_CODEC, SoulVisibilityPacket::handle);
     }
 }

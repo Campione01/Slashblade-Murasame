@@ -1,8 +1,6 @@
 package cn.adwadg.murasame.data;
 
-import cn.adwadg.murasame.Murasame;
 import cn.adwadg.murasame.advancement.ModAdvancements;
-import cn.adwadg.murasame.Registry.ModItems;
 import mods.flammpfeil.slashblade.registry.SlashBladeItems;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
